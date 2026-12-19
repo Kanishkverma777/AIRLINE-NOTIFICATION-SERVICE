@@ -1,9 +1,9 @@
-const SEAT_TYPES = {
-    ECONOMY: 'economy',
-    BUSINESS: 'business',
-    FIRST: 'first'
+const STATUS = {
+    PENDING: 'PENDING',
+    SUCCESS: 'SUCCESS',
+    FAILED: 'FAILED'
 };
 
 module.exports = {
-    SEAT_TYPES
+    STATUS
 };
