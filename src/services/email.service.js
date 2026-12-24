@@ -1,5 +1,5 @@
 const { TicketRepository } = require('../repositories') ;
-const { MAILER } = require('../config') ;
+const MAILER = require('../config/email.config');
 const AppError = require('../utils/errors/app.error');
 const { StatusCodes } = require('http-status-codes');
 const ticketRepo = new TicketRepository() ;
