@@ -7,21 +7,19 @@ async function create(req, res) {
         const ticket = await EmailService.createTicket({
             subject: req.body.subject,
             content: req.body.content,
-            recepientEmail: req.body.recepientEmail
+            recipientEmail: req.body.recipientEmail
         });
 
-        successResponse.data = ticket;
         return res
                 .status(StatusCodes.CREATED)
-                .json( successResponse );
+                .json({ ...successResponse, data: ticket });
 
       
     } catch (error) {
 
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
         
     }
 }
