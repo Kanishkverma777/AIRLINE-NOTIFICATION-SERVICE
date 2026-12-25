@@ -6,15 +6,19 @@ const ticketRepo = new TicketRepository() ;
 
 
 // send email function
-async function sendEmail(mailFrom, mailTo, subject, text) {
+async function sendEmail(mailFrom, mailTo, subject, text, html) {
 
     try{
-        const response = await MAILER.sendMail({
+        const mailOptions = {
             from: mailFrom,
             to: mailTo,
             subject: subject,
-            text: text
-        });
+            text: text,
+        };
+        if (html) {
+            mailOptions.html = html;
+        }
+        const response = await MAILER.sendMail(mailOptions);
 
         return response ;
 

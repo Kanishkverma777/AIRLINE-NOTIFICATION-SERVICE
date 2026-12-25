@@ -1,6 +1,7 @@
 const amqplib = require('amqplib');
 const { EmailService } = require('../services');
 const { RABBITMQ_URL, QUEUE_NAME, GMAIL } = require('./server.config');
+const { renderTemplate } = require('../templates');
 
 async function connectQueue() {
   try{
@@ -20,7 +21,11 @@ async function connectQueue() {
           const messageContent = data.content.toString();
           console.log(`Received data from queue: \n ${messageContent}`);
           const object = JSON.parse(messageContent);
-          await EmailService.sendEmail(GMAIL, object.recipientEmail, object.subject, object.text);
+          const rendered = renderTemplate(object.type, object);
+          const subject = rendered ? rendered.subject : object.subject;
+          const text = rendered ? rendered.text : object.text;
+          const html = rendered ? rendered.html : object.html;
+          await EmailService.sendEmail(GMAIL, object.recipientEmail, subject, text, html);
           channel.ack(data);
         } catch (error) {
           console.error('Error processing message from queue:', error);
