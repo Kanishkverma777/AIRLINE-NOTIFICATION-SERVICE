@@ -10,12 +10,18 @@ async function connectQueue() {
     await channel.assertQueue('notificationQueue');
 
     await channel.consume('notificationQueue' , async (data) => {
+        if (!data) return;
 
-        console.log(`Received data from queue: \n ${Buffer.from(data.content)}`);
-        const object = JSON.parse(`${Buffer.from(data.content)}`);
-        await EmailService.sendEmail("airlinenotification777@gmail.com", object.recipientEmail, object.subject, object.text);
-        channel.ack(data);
-
+        try {
+          const messageContent = data.content.toString();
+          console.log(`Received data from queue: \n ${messageContent}`);
+          const object = JSON.parse(messageContent);
+          await EmailService.sendEmail("airlinenotification777@gmail.com", object.recipientEmail, object.subject, object.text);
+          channel.ack(data);
+        } catch (error) {
+          console.error('Error processing message from queue:', error);
+          channel.nack(data, false, false);
+        }
       }
     )
 
