@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 530" width="1120" height="530" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffffff"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a3a3a3"/>
+    </marker>
+  </defs>
+
+  <!-- Pure Black Background -->
+  <rect width="1120" height="530" rx="14" fill="#000000"/>
+
+  <!-- ================= EXTERNAL MICROSERVICES ================= -->
+
+  <!-- Client -->
+  <rect x="36" y="76" width="128" height="72" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="100" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Client</text>
+  <text x="100" y="127" text-anchor="middle" font-size="11" fill="#d4d4d4">Web / Postman</text>
+
+  <!-- Auth Service -->
+  <rect x="218" y="76" width="166" height="72" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="301" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Auth Service</text>
+  <text x="301" y="127" text-anchor="middle" font-size="11" fill="#d4d4d4">API Gateway · JWT</text>
+
+  <!-- Search Service -->
+  <rect x="466" y="30" width="184" height="66" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="558" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Search Service</text>
+  <text x="558" y="78" text-anchor="middle" font-size="11" fill="#d4d4d4">:3000 · /api/v1/flights</text>
+
+  <!-- Booking Service -->
+  <rect x="466" y="128" width="184" height="70" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="558" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Booking Service</text>
+  <text x="558" y="178" text-anchor="middle" font-size="11" fill="#d4d4d4">:4000 · booking.service.js</text>
+
+  <!-- RabbitMQ -->
+  <rect x="744" y="128" width="186" height="70" rx="10" fill="#141414" stroke="#ffffff" stroke-width="2"/>
+  <text x="837" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">RabbitMQ</text>
+  <text x="837" y="178" text-anchor="middle" font-size="11" fill="#d4d4d4">notificationQueue</text>
+
+  <!-- Gmail SMTP -->
+  <rect x="970" y="352" width="116" height="76" rx="10" fill="#141414" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1028" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Gmail</text>
+  <text x="1028" y="404" text-anchor="middle" font-size="11" fill="#d4d4d4">SMTP</text>
+
+  <!-- Top Connections -->
+  <!-- Client -> Auth -->
+  <line x1="164" y1="112" x2="216" y2="112" stroke="#ffffff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="190" y="102" text-anchor="middle" font-size="10" fill="#ffffff">HTTP</text>
+
+  <!-- Auth -.-> Search -->
+  <path d="M 384 96 C 420 96, 420 63, 464 63" fill="none" stroke="#a3a3a3" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-muted)"/>
+  <text x="422" y="54" text-anchor="middle" font-size="9.5" fill="#d4d4d4">/AirlineServices</text>
+
+  <!-- Auth -.-> Booking -->
+  <path d="M 384 128 C 420 128, 420 163, 464 163" fill="none" stroke="#a3a3a3" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-muted)"/>
+  <text x="422" y="180" text-anchor="middle" font-size="9.5" fill="#d4d4d4">/BookingServices</text>
+
+  <!-- Booking -> Search -->
+  <line x1="558" y1="128" x2="558" y2="98" stroke="#ffffff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="566" y="116" font-size="9.5" fill="#d4d4d4">GET /flights/:id &amp; /seats</text>
+
+  <!-- Booking -> RabbitMQ -->
+  <line x1="650" y1="163" x2="742" y2="163" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="696" y="152" text-anchor="middle" font-size="10" font-weight="600" fill="#ffffff">Publish JSON</text>
+  <text x="696" y="178" text-anchor="middle" font-size="9" fill="#d4d4d4">after DB commit</text>
+
+  <!-- ================= NOTIFICATION SERVICE CONTAINER ================= -->
+  <rect x="36" y="246" width="896" height="256" rx="14" fill="#000000" stroke="#737373" stroke-width="1.6" stroke-dasharray="7,4"/>
+  <rect x="280" y="233" width="214" height="26" rx="6" fill="#000000" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="387" y="250" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Notification Service (src/)</text>
+
+  <!-- RabbitMQ -> queue.config.js -->
+  <line x1="837" y1="198" x2="837" y2="280" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="780" y="213" width="114" height="19" rx="4" fill="#000000" stroke="#ffffff" stroke-width="1"/>
+  <text x="837" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#ffffff">Consume message</text>
+
+  <!-- queue.config.js -->
+  <rect x="720" y="282" width="192" height="68" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="816" y="311" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">queue.config.js</text>
+  <text x="816" y="330" text-anchor="middle" font-size="10.5" fill="#d4d4d4">!data check · JSON.parse</text>
+
+  <!-- templates/index.js -->
+  <rect x="490" y="282" width="186" height="68" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="583" y="311" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">templates/index.js</text>
+  <text x="583" y="330" text-anchor="middle" font-size="10.5" fill="#d4d4d4">BOOKING_CONFIRMATION</text>
+
+  <!-- email.service.js -->
+  <rect x="490" y="390" width="186" height="68" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="583" y="419" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">email.service.js</text>
+  <text x="583" y="438" text-anchor="middle" font-size="10.5" fill="#d4d4d4">sendEmail(subject, text, html)</text>
+
+  <!-- email.config.js -->
+  <rect x="720" y="390" width="192" height="68" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="816" y="419" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">email.config.js</text>
+  <text x="816" y="438" text-anchor="middle" font-size="10.5" fill="#d4d4d4">Nodemailer Transporter</text>
+
+  <!-- ack / nack -->
+  <rect x="720" y="468" width="88" height="24" rx="12" fill="#141414" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="764" y="484" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">ack(data)</text>
+
+  <rect x="820" y="468" width="92" height="24" rx="12" fill="#000000" stroke="#a3a3a3" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="866" y="484" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d4d4d4">nack on fail</text>
+
+  <!-- email.controller.js -->
+  <rect x="64" y="282" width="194" height="68" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="161" y="311" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">email.controller.js</text>
+  <text x="161" y="330" text-anchor="middle" font-size="10.5" fill="#d4d4d4">POST /api/v1/tickets</text>
+
+  <!-- MySQL -->
+  <rect x="64" y="394" width="194" height="68" rx="10" fill="#000000" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="161" y="423" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">MySQL · Tickets</text>
+  <text x="161" y="442" text-anchor="middle" font-size="9.5" fill="#d4d4d4">status: PENDING / SUCCESS / FAILED</text>
+
+  <!-- Fallback -->
+  <rect x="292" y="294" width="166" height="44" rx="8" fill="#000000" stroke="#a3a3a3" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="375" y="313" text-anchor="middle" font-size="10" font-weight="600" fill="#ffffff">No matching type?</text>
+  <text x="375" y="328" text-anchor="middle" font-size="9.5" fill="#d4d4d4">Raw subject / text / html</text>
+
+  <!-- Internal arrows -->
+  <!-- Client -> POST /tickets -->
+  <path d="M 100 148 L 100 280" fill="none" stroke="#ffffff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="40" y="196" width="120" height="20" rx="4" fill="#000000" stroke="#ffffff" stroke-width="1"/>
+  <text x="100" y="210" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff">POST /api/v1/tickets</text>
+
+  <!-- controller -> MySQL -->
+  <line x1="161" y1="350" x2="161" y2="392" stroke="#ffffff" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="171" y="376" font-size="9.5" fill="#d4d4d4">Sequelize ORM</text>
+
+  <!-- queue.config -> templates/index -->
+  <line x1="720" y1="316" x2="678" y2="316" stroke="#ffffff" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- templates/index -> fallback -->
+  <line x1="490" y1="316" x2="460" y2="316" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+  <!-- templates/index -> email.service -->
+  <line x1="583" y1="350" x2="583" y2="388" stroke="#ffffff" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="593" y="373" font-size="9.5" fill="#d4d4d4">HTML + text</text>
+
+  <!-- email.service -> email.config -->
+  <line x1="676" y1="424" x2="718" y2="424" stroke="#ffffff" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- email.config -> Gmail SMTP -->
+  <path d="M 912 424 C 942 424, 942 390, 968 390" fill="none" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ack / nack -->
+  <line x1="764" y1="458" x2="764" y2="466" stroke="#ffffff" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="866" y1="458" x2="866" y2="466" stroke="#a3a3a3" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+</svg>
